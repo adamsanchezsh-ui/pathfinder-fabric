@@ -34,6 +34,7 @@ Type these in chat (messages starting with `#` are handled locally and never sen
 | `rotationSmoothing` | 0.25 | Fraction of the remaining angle turned each tick |
 | `maxSearchNodes` | 15000 | A* node limit per search |
 | `maxFall` | 3 | Max blocks to drop |
+| `maxSearchMillis` | 40 | Time limit per path search (ms), keeps the game smooth |
 | `breakDelay` | 2 | Pause (ticks) after breaking a path block |
 | `scanRadius` | 6 | Chunk radius for `mine` / `farm` |
 | `chat` | true | Progress messages |

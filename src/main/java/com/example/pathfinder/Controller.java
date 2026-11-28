@@ -43,7 +43,7 @@ final class Controller {
 				cancel();
 			}
 		} catch (Exception e) {
-			Chat.say("Error: " + e);
+			Chat.error("Error: " + e);
 			cancel();
 		}
 	}

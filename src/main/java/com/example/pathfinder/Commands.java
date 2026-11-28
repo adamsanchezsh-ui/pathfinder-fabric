@@ -70,7 +70,7 @@ final class Commands {
 				default -> Chat.say("Unknown command. Try #help");
 			}
 		} catch (Exception e) {
-			Chat.say("Error: " + e.getMessage());
+			Chat.error("Error: " + e.getMessage());
 		}
 	}
 

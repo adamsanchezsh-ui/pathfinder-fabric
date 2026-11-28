@@ -46,7 +46,9 @@ final class PathExecutor {
 
 		BlockPos feet = p.getBlockPos();
 		for (int i = Math.min(steps.size() - 1, idx + 2); i >= idx; i--) {
-			if (steps.get(i).pos().equals(feet) && p.isOnGround()) {
+			BlockPos sp = steps.get(i).pos();
+			if (sp.equals(feet) && p.isOnGround()
+					&& Math.hypot(sp.getX() + 0.5 - p.getX(), sp.getZ() + 0.5 - p.getZ()) < 0.6) {
 				idx = i + 1;
 				still = 0;
 				break;
@@ -91,7 +93,7 @@ final class PathExecutor {
 		}
 
 		boolean forward = hdist > 0.2 && rem < 60.0f;
-		boolean jump = p.isOnGround() && tgt.y - pos.y > 0.5 && hdist < 1.6;
+		boolean jump = p.isOnGround() && tgt.y - pos.y > 0.5 && hdist < 1.3;
 		boolean sprint = Settings.sprint && forward && rem < 15.0f && hdist > 2.0 && !jump;
 		Input.set(forward, jump, sprint);
 

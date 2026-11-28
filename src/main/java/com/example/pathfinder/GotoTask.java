@@ -19,7 +19,7 @@ final class GotoTask implements Task {
 		if (s == Status.DONE) {
 			Chat.say("Arrived.");
 		} else if (s == Status.FAILED) {
-			Chat.say("No path found, or I got stuck.");
+			Chat.error("No path found, or I got stuck.");
 		}
 		return s;
 	}

@@ -11,6 +11,7 @@ import java.util.List;
 final class TunnelTask implements Task {
 	private final int length;
 	private final PathExecutor exec = new PathExecutor();
+	private boolean failed;
 
 	TunnelTask(int length) {
 		this.length = length;
@@ -45,11 +46,19 @@ final class TunnelTask implements Task {
 			}
 			steps.add(new Step(pos, breaks));
 		}
+		if (steps.isEmpty()) {
+			Chat.error("Tunnel: can't dig here.");
+			failed = true;
+			return;
+		}
 		exec.set(new Path(steps, true));
 	}
 
 	@Override
 	public Status tick() {
+		if (failed) {
+			return Status.FAILED;
+		}
 		Status s = exec.tick();
 		if (s == Status.DONE) {
 			Chat.say("Tunnel finished.");

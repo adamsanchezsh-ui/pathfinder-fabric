@@ -46,8 +46,12 @@ final class AStar {
 		Node best = s;
 		double bestH = h0;
 		int expanded = 0;
+		long deadline = System.nanoTime() + Settings.maxSearchMillis * 1_000_000L;
 
 		while (!open.isEmpty() && expanded < maxNodes) {
+			if ((expanded & 127) == 127 && System.nanoTime() > deadline) {
+				break;
+			}
 			Node cur = open.poll();
 			if (cur.closed) {
 				continue;
